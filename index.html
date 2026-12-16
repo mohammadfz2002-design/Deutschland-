@@ -467,7 +467,9 @@ table.t{border-collapse:collapse;width:100%;font-size:14px}
 
 <script>
 'use strict';
+const OLD_DEFAULT_URL = 'https://script.google.com/macros/s/AKfycbyL4sLlb9O_hoGXmjMsZjaKu75lCKpDViWI5_qbNQ2puH-o_g-rGSdmTz8gmwXRL_B0/exec';
 const DEFAULT_URL = 'https://script.google.com/macros/s/AKfycbw_vx3uByUo2sqbXAxRrS76Aw0nDBLC3V3yMHcqNfkc5iNhGuqDCnRlfi_x77mMuvdE/exec';
+const DEFAULT_TOKEN = '001122';
 const DEFAULT_MODEL = 'gemini-2.5-flash', FALLBACK_MODEL = 'gemini-3.5-flash-lite';
 const K = {
   key:'menschen_gemini_key', model:'menschen_model', url:'menschen_script_url', token:'menschen_token',
@@ -530,7 +532,7 @@ function saveLocal(){ store.set(K.cache, JSON.stringify(server)); store.set(K.qu
 function setConn(state, text){ $('dot').className = 'dot ' + state; $('connText').textContent = text }
 
 async function api(op){
-  const url = store.get(K.url, DEFAULT_URL).trim(), token = store.get(K.token).trim();
+  const url = store.get(K.url, DEFAULT_URL).trim(), token = store.get(K.token, DEFAULT_TOKEN).trim();
   const opts = op
     ? {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({...op, token})}
     : {method:'GET'};
@@ -1422,7 +1424,7 @@ $('syncBtn').onclick = () => withBtn($('syncBtn'), async () => { sync._manual = 
 /* ---------- Settings ---------- */
 function openSettings(){
   $('keyInput').value = store.get(K.key); $('modelInput').value = store.get(K.model, DEFAULT_MODEL);
-  $('urlInput').value = store.get(K.url, DEFAULT_URL); $('tokenInput').value = store.get(K.token);
+  $('urlInput').value = store.get(K.url, DEFAULT_URL); $('tokenInput').value = store.get(K.token, DEFAULT_TOKEN);
   $('p1NameInput').value = profileNames.p1 || 'أنا';
   $('p2NameInput').value = profileNames.p2 || 'شريكي';
   open_('settingsModal');
@@ -1993,6 +1995,8 @@ $('seedBtn').onclick = () => {
 };
 
 /* ---------- Boot ---------- */
+if (store.get(K.url) === OLD_DEFAULT_URL) store.set(K.url, DEFAULT_URL);
+if (!store.get(K.token)) store.set(K.token, DEFAULT_TOKEN);
 updateProfileUI();
 renderCustomFilterSelects();
 refresh(true);
