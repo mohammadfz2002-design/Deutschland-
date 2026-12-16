@@ -335,6 +335,7 @@ table.t{border-collapse:collapse;width:100%;font-size:14px}
     <button class="btn" data-close>إغلاق</button>
     <button class="btn" id="copyLink">🔗 رابط الموقع فقط</button>
     <button class="btn" id="copySetup">🔐 رابط إعداد مع المفتاح</button>
+    <button class="btn" id="forcePushBtn">☁️ رفع كلماتي للسحابة</button>
   </div>
   <p class="note">⚠️ «رابط الإعداد» يحتوي المفتاح وكلمة السر. أرسله لشريكك في رسالة خاصة فقط.</p>
 </div></div>
@@ -537,7 +538,10 @@ async function api(op){
   const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 30000);
   try {
     const r = await fetch(full, {...opts, signal:ctl.signal});
-    const d = await r.json();
+    const txt = await r.text();
+    let d;
+    try { d = JSON.parse(txt) }
+    catch { throw new Error('رد غير صالح من Apps Script (تأكد من نشر Code.gs بصلاحية Anyone)') }
     if (!d.ok) { const e = new Error(d.error); e.server = true; throw e }
     if (!Array.isArray(d.words)) throw new Error('bad response');
     if (d.meta && typeof d.meta === 'object') applyServerMeta(d.meta);
@@ -611,8 +615,11 @@ async function sync(){
     loaded = true; saveLocal(); refresh(first);
     setConn('ok', 'متصل • ' + new Date().toLocaleTimeString('en-GB'));
   } catch (e) {
-    setConn('err', e.message === 'unauthorized' ? 'كلمة السر خاطئة' : 'غير متصل' + (queue.length ? ` • ${queue.length} بانتظار الحفظ` : ''));
-  } finally { busy = false }
+    const msg = e.message === 'unauthorized' ? 'كلمة السر خاطئة' : 'غير متصل' + (queue.length ? ` • ${queue.length} بانتظار الحفظ` : '');
+    setConn('err', msg);
+    $('connText').title = e.message || '';
+    if (sync._manual) toast('تعذرت المزامنة: ' + (e.message || 'خطأ في الاتصال'), 6000);
+  } finally { busy = false; sync._manual = false }
 }
 function mutate(op){ queue.push(op); saveLocal(); refresh(); sync() }
 const update = (id, changes) => mutate({action:'update', id, changes});
@@ -1204,7 +1211,8 @@ $('storyGo').onclick = () => {
   if (!pick.length) return toast('اختر كلمة واحدة على الأقل');
   if (pick.length > 25) return toast('اختر 25 كلمة كحد أقصى');
   withBtn($('storyGo'), async () => {
-    story = await gemini([{text:`Write a short story in simple A1 German that uses all of these words: ${pick.map(w => w.word).join(', ')}. Use about ${Math.max(6, Math.min(16, pick.length + 3))} short sentences. Give a short German title, and return the story sentence by sentence, each with an accurate Arabic translation.`}],
+    const wordList = pick.map(w => `${fullWord(w)} (${w.arabic})`).join('\n- ');
+    story = await gemini([{text:`Write a coherent, logical, natural short story in simple A1 German (everyday life) that uses ALL of these vocabulary items with their exact intended meanings:\n- ${wordList}\n\nRules:\n- Use about ${Math.max(6, Math.min(16, pick.length + 3))} short, clear, grammatically correct A1 sentences.\n- Ensure the story has a clear, logical plot from start to finish (never random disconnected sentences).\n- Give a short German title.\n- Return the story sentence by sentence, each with an accurate, natural Arabic translation.`}],
       {type:'OBJECT', properties:{title:S, sentences:{type:'ARRAY', items:{type:'OBJECT', properties:{de:S, ar:S}, required:['de','ar']}}}, required:['title','sentences']});
     $('storyBody').innerHTML = `<p class="note de">${pick.map(w => esc(w.word)).join(' • ')}</p>
       <h3 class="de">${esc(story.title)}</h3>
@@ -1409,7 +1417,7 @@ $('trainerBtn').onclick = () => {
   if (trainer && ['der','die','das'].includes(statFilter)) statFilter = 'all';
   $('trainerBtn').classList.toggle('on', trainer); render();
 };
-$('syncBtn').onclick = () => withBtn($('syncBtn'), async () => { await sync() });
+$('syncBtn').onclick = () => withBtn($('syncBtn'), async () => { sync._manual = true; await sync() });
 
 /* ---------- Settings ---------- */
 function openSettings(){
@@ -1439,6 +1447,12 @@ const base = () => location.origin + location.pathname;
 $('settingsBtn').onclick = openSettings;
 $('saveSettings').onclick = () => { saveSettings(); close_('settingsModal'); toast('تم الحفظ'); sync() };
 $('copyLink').onclick = () => copy(base());
+$('forcePushBtn').onclick = () => withBtn($('forcePushBtn'), async () => {
+  if (!words.length) return toast('لا توجد كلمات محلية لرفعها');
+  server = await api({action:'syncAll', words});
+  queue = []; saveLocal(); refresh(true);
+  toast(`تم رفع ومزامنة ${words.length} كلمة بنجاح ✅`);
+});
 $('copySetup').onclick = () => {
   saveSettings();
   if (!store.get(K.key)) return toast('أدخل المفتاح أولاً');
