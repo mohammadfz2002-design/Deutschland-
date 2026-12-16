@@ -530,10 +530,10 @@ function saveLocal(){ store.set(K.cache, JSON.stringify(server)); store.set(K.qu
 function setConn(state, text){ $('dot').className = 'dot ' + state; $('connText').textContent = text }
 
 async function api(op){
-  const url = store.get(K.url, DEFAULT_URL), token = store.get(K.token);
+  const url = store.get(K.url, DEFAULT_URL).trim(), token = store.get(K.token).trim();
   const opts = op
     ? {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({...op, token})}
-    : {method:'GET', cache:'no-store'};
+    : {method:'GET'};
   const full = op ? url : url + '?t=' + Date.now() + '&token=' + encodeURIComponent(token);
   const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 30000);
   try {
