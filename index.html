@@ -71,6 +71,64 @@ main{max-width:1200px;margin:auto;padding:16px}
 .check input{margin-top:8px;width:18px;height:18px}
 #toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;border-radius:12px;padding:10px 16px;font-size:14px;z-index:100;display:none;width:max-content;max-width:90vw}
 @media(max-width:720px){.stats{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:1fr}h1{flex-basis:100%}}
+
+[hidden]{display:none!important}
+.tabs{max-width:1200px;margin:auto;padding:0 16px;display:flex;gap:4px}
+.tab{flex:1;max-width:190px;border:0;background:none;padding:9px 6px;font-weight:700;font-size:14px;color:var(--muted);border-bottom:3px solid transparent;cursor:pointer}
+.tab.on{color:var(--brand);border-bottom-color:var(--brand)}
+.score .wrong-w{margin-top:6px}
+.score audio{display:block;width:100%;height:34px;margin-top:7px}
+.ic.wide{padding:0 10px;font-size:13px;font-weight:600}
+.word.click{cursor:pointer}
+.tblwrap{background:#fff;border-radius:16px;margin-top:12px;overflow-x:auto;border:1px solid var(--line)}
+table.t{border-collapse:collapse;width:100%;font-size:14px}
+.t th,.t td{padding:10px 12px;text-align:start;border-bottom:1px solid var(--line)}
+.t th{background:#f9fafb;font-size:12px;color:var(--muted);white-space:nowrap}
+.t th[data-sort]{cursor:pointer}
+.t tbody tr[data-id]{cursor:pointer}
+.t tbody tr[data-id]:hover{background:#f5f3ff}
+.t td .de{display:block}
+#tblWords td:first-child{border-inline-start:4px solid var(--c)}
+.picks{max-height:38vh;overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:8px}
+.pick{display:flex!important;gap:10px;align-items:center;padding:8px 10px;margin:0!important;border-bottom:1px solid var(--line);cursor:pointer;font-weight:400!important}
+.pick input{width:18px;height:18px}
+.ssent{display:flex;gap:6px;align-items:flex-start;direction:ltr;margin-top:8px;background:#f9fafb;border-radius:12px;padding:8px}
+.ssent .de{flex:1}
+.ssent .blur{direction:rtl;text-align:right;font-family:Cairo}
+.formula{background:#eef2ff;border-radius:12px;padding:10px;margin-top:10px}
+.rules{padding-inline-start:20px;margin-top:6px}
+.rules li{margin-top:7px}
+.box h3{font-size:15px;margin-top:16px}
+.cj{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px;margin-top:10px}
+.cj section{border:1px solid var(--line);border-radius:14px;padding:10px}
+.cj b{font-size:13px;color:var(--brand)}
+.cj button{display:block;width:100%;border:0;background:none;text-align:left;direction:ltr;padding:5px;border-radius:8px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif}
+.cj button:hover{background:#eef2ff}
+.rv{max-width:620px;margin:auto}
+.cnt{display:flex;gap:18px;justify-content:center;font-weight:800;font-size:17px}
+.cnt .n{color:#2563eb}.cnt .l{color:#dc2626}.cnt .r{color:#16a34a}
+.cnt .cur{text-decoration:underline;text-underline-offset:5px}
+.flash{background:#fff;border:1px solid var(--line);border-radius:22px;min-height:300px;margin-top:12px;padding:26px 18px;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:10px;box-shadow:0 6px 24px #1720330d}
+.flash .q{font-size:32px;font-weight:800;overflow-wrap:anywhere}
+.flash .q.de{text-align:center}
+.flash .hint{color:var(--muted);font-size:14px}
+.flash hr{border:0;border-top:1px solid var(--line);width:100%;margin:8px 0}
+.flash .a{font-size:27px;font-weight:800;color:var(--brand);overflow-wrap:anywhere}
+.flash .a.de{text-align:center}
+.flash .ex{color:var(--muted)}
+.flash .ex.de{text-align:center}
+.show-btn{width:100%;margin-top:12px;padding:14px;font-size:16px}
+.rate{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px;direction:ltr}
+.rate button{border:0;border-radius:14px;padding:10px 3px;color:#fff;cursor:pointer;font-weight:700;line-height:1.35}
+.rate small{display:block;font-weight:500;opacity:.9}
+.rate .r1{background:#dc2626}.rate .r2{background:#d97706}.rate .r3{background:#16a34a}.rate .r4{background:#2563eb}
+.rvtools{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.opt{display:flex;gap:10px;align-items:center;margin-top:9px}
+.opt input[type=checkbox]{width:19px;height:19px}
+.opt input[type=number]{width:90px}
+.heat{display:grid;grid-template-rows:repeat(7,13px);grid-auto-flow:column;grid-auto-columns:13px;gap:3px;direction:ltr;justify-content:center;margin-top:12px}
+.heat i{border-radius:3px;background:#ebedf0}
+.heat i.h1{background:#c7d2fe}.heat i.h2{background:#818cf8}.heat i.h3{background:#4338ca}
 </style>
 </head>
 <body>
@@ -80,10 +138,17 @@ main{max-width:1200px;margin:auto;padding:16px}
   <button class="btn" id="syncBtn">🔄 مزامنة الآن</button>
   <button class="btn" id="trainerBtn">🎯 Artikel-Trainer</button>
   <button class="btn" id="storyBtn">📖 قصة</button>
+  <button class="btn" id="grammarBtn">🧩 قواعد</button>
   <button class="btn" id="settingsBtn">⚙️ إعدادات الذكاء الاصطناعي</button>
-</div></header>
+</div>
+<nav class="tabs">
+  <button class="tab on" data-view="cards">📇 البطاقات</button>
+  <button class="tab" data-view="table">📊 الجدول</button>
+  <button class="tab" data-view="review">🧠 المراجعة (Anki)</button>
+</nav></header>
 
 <main>
+  <div id="view-cards">
   <div class="stats" id="stats"></div>
   <div class="panel">
     <div class="row">
@@ -110,7 +175,27 @@ main{max-width:1200px;margin:auto;padding:16px}
     <button class="btn primary" id="seedBtn">🌱 Seed Initial Menschen A1 (Lessons 1–7) Vocabulary</button>
   </div>
   <div class="grid" id="grid"></div>
+  </div>
+  <div id="view-table" hidden>
+    <div class="panel row" style="margin-top:0">
+      <input class="field grow" id="tSearch" dir="auto" placeholder="🔍 ابحث في الجدول...">
+      <select class="field" style="flex:1 1 130px;width:auto" id="tArt"><option value="">كل الأدوات</option><option>der</option><option>die</option><option>das</option><option>plural</option><option>other</option></select>
+      <select class="field" style="flex:1 1 150px;width:auto" id="tCat"></select>
+      <button class="btn" id="tCsv">⬇️ تنزيل CSV</button>
+    </div>
+    <p class="note" id="tCount"></p>
+    <div class="tblwrap"><table class="t" id="tblWords"><thead><tr>
+      <th data-sort="word">الكلمة</th><th data-sort="article">الأداة</th><th data-sort="plural">الجمع</th>
+      <th data-sort="arabic">المعنى</th><th data-sort="category">التصنيف</th><th data-sort="mastery">الإتقان</th><th>🔊</th>
+    </tr></thead><tbody id="tBody"></tbody></table></div>
+  </div>
+  <div id="view-review" hidden><div class="rv" id="rv"></div></div>
 </main>
+
+<div class="modal" id="cardModal"><div class="box" style="max-width:460px">
+  <div id="cardBody"></div>
+  <div class="acts"><button class="btn" data-close>إغلاق</button></div>
+</div></div>
 
 <div class="modal" id="settingsModal"><div class="box">
   <h2>⚙️ إعدادات الذكاء الاصطناعي (AI Settings)</h2>
@@ -161,9 +246,31 @@ main{max-width:1200px;margin:auto;padding:16px}
 </div></div>
 
 <div class="modal" id="storyModal"><div class="box">
-  <h2>📖 قصة قصيرة من كلماتك الجديدة</h2>
-  <div id="storyBody"><p class="note">تُختار 5 كلمات عشوائياً من قائمة الكلمات الجديدة.</p></div>
+  <h2>📖 قصة قصيرة من كلماتك</h2>
+  <div id="storyPick">
+    <input class="field" id="storySearch" dir="auto" placeholder="🔍 ابحث عن كلمة لتختارها...">
+    <div class="row" style="margin-top:8px">
+      <button class="btn" id="storyRandom">🎲 5 عشوائية من الجديدة</button>
+      <button class="btn" id="storyClear">مسح الاختيار</button>
+    </div>
+    <div class="picks" id="storyList"></div>
+    <p class="note" id="storyCount"></p>
+  </div>
+  <div id="storyBody"></div>
   <div class="acts"><button class="btn primary" id="storyGo">✨ ولّد قصة</button><button class="btn" data-close>إغلاق</button></div>
+</div></div>
+
+<div class="modal" id="grammarModal"><div class="box" style="max-width:700px">
+  <h2>🧩 تحليل قواعد الجملة</h2>
+  <div class="row"><input class="field grow de" id="gInput" placeholder="اكتب أي جملة ألمانية..."><button class="btn primary" id="gGo">حلّل</button></div>
+  <div id="gBody"></div>
+  <div class="acts"><button class="btn" data-close>إغلاق</button></div>
+</div></div>
+
+<div class="modal" id="conjModal"><div class="box" style="max-width:760px">
+  <h2>🔀 تصريف الفعل</h2>
+  <div id="cjBody"></div>
+  <div class="acts"><button class="btn" id="cjRedo">🔄 أعد التوليد</button><button class="btn" data-close>إغلاق</button></div>
 </div></div>
 
 <div id="toast"></div>
@@ -255,7 +362,7 @@ let lastRender = '';
 function refresh(force){
   applyQueue();
   const snap = JSON.stringify(words);
-  if (force || snap !== lastRender) { lastRender = snap; render() }
+  if (force || snap !== lastRender) { lastRender = snap; render(); onDataChange() }
 }
 
 /* ---------- Normalisation & duplicates ---------- */
@@ -295,29 +402,42 @@ function render(){
   ).sort((a,b) => String(b.createdAt).localeCompare(String(a.createdAt)));
 
   $('seedBox').hidden = !(loaded && words.length === 0);
-  $('grid').innerHTML = list.map(card).join('') || (words.length ? '<p class="empty">لا توجد نتائج.</p>' : '');
+  $('grid').innerHTML = list.map(w => card(w)).join('') || (words.length ? '<p class="empty">لا توجد نتائج.</p>' : '');
 }
 
-function card(w){
+function micBtn(w, t){
+  const on = mic && mic.id === w.id && mic.type === t;
+  const icon = !on ? '🎤' : mic.state === 'busy' ? '⏳' : mic.state === 'rec' ? '⏹️' : '…';
+  return `<button class="ic ${on && mic.state === 'rec' ? 'rec' : ''}" data-act="mic" data-t="${t}" title="${t === 'word' ? 'اختبر نطق الكلمة' : 'اختبر نطق الجملة'}">${icon}</button>`;
+}
+function scoreBox(sc){
+  if (!sc) return '';
+  return `<div class="score ${sc.cls}"><b>${sc.score}% — ${esc(sc.feedback)}</b>
+    <div>سمعتك تقول: <span class="de" style="display:inline-block">${esc(sc.heard || '—')}</span></div>
+    ${sc.fixes.map(f => `<div class="wrong-w">🔸 <b class="de" style="display:inline-block">${esc(f.word)}</b> ${esc(f.tip)}</div>`).join('')}
+    <audio controls src="${sc.url}"></audio></div>`;
+}
+function card(w, inModal){
   const art = ART.includes(w.article) ? w.article : 'other';
-  const quiz = trainer && ['der','die','das'].includes(art);
+  const quiz = !inModal && trainer && ['der','die','das'].includes(art);
   const ans = answers[w.id], hide = quiz && ans !== art;
   const showArt = art !== 'other' && !hide;
   const prefix = art === 'plural' ? 'die' : art;
-  const sc = scores[w.id];
+  const verb = isVerb(w);
   return `<div class="card ${hide ? 'hidden-art' : art}" data-id="${esc(w.id)}">
     <div class="top">
       ${hide ? '<span class="badge">?</span>' : `<span class="badge">${LABEL[art]}</span>`}
       <span class="tag">${esc(w.category)}</span>${w.isNew ? '<span class="tag">🆕</span>' : ''}
     </div>
-    <div class="word de">${showArt ? `<i>${prefix}</i> ` : ''}${esc(w.word)}</div>
+    <div class="word de ${verb ? 'click' : ''}" ${verb ? 'data-act="conj"' : ''}>${showArt ? `<i>${prefix}</i> ` : ''}${esc(w.word)}</div>
     ${w.plural && !hide ? `<div class="plur de">Pl. ${esc(w.plural)}</div>` : ''}
     <div class="ar">${esc(w.arabic)}</div>
     ${quiz ? `<div class="quiz">${['der','die','das'].map(a => `<button data-act="guess" data-a="${a}" class="${ans===a ? (a===art?'right':'wrong') : ''}">${a}</button>`).join('')}</div>` : ''}
     ${hide ? '' : `<div class="acts">
       <button class="ic" data-act="say" data-t="word" data-r="1" title="نطق">🔊</button>
       <button class="ic" data-act="say" data-t="word" data-r="0.65" title="نطق بطيء">🐢</button>
-      <button class="ic" data-act="mic" title="اختبر نطقك">🎤</button>
+      ${micBtn(w, 'word')}
+      ${verb ? '<button class="ic wide" data-act="conj">🔀 التصريف</button>' : ''}
     </div>
     ${w.sentence ? `<div class="sent">
       <div class="de">${esc(w.sentence)}</div>
@@ -325,9 +445,10 @@ function card(w){
       <div class="acts">
         <button class="ic" data-act="say" data-t="sentence" data-r="1">🔊</button>
         <button class="ic" data-act="say" data-t="sentence" data-r="0.65">🐢</button>
-        <button class="ic" data-act="mic" data-t="sentence" title="اختبر نطق الجملة">🎤</button>
+        ${micBtn(w, 'sentence')}
+        <button class="ic wide" data-act="grammar">🧩 القواعد</button>
       </div></div>` : ''}
-    ${sc ? `<div class="score ${sc.cls}">${esc(sc.text)}</div>` : ''}`}
+    ${scoreBox(scores[w.id])}`}
     <div class="acts">
       <select class="ic" data-act="mastery">${Object.entries(MASTERY).map(([v,l]) => `<option value="${v}" ${v===(w.mastery||'new')?'selected':''}>${l}</option>`).join('')}</select>
       <button class="ic" data-act="regen" title="جملة جديدة">✨</button>
@@ -448,26 +569,57 @@ $('previewSave').onclick = () => {
 };
 
 /* ---------- Story ---------- */
-$('storyBtn').onclick = () => open_('storyModal');
+const storySel = new Set();
 let story = null;
-$('storyGo').onclick = () => {
-  if (needKey()) return;
+function renderPicks(){
+  const q = $('storySearch').value.trim().toLowerCase();
+  const list = words.filter(w => !q || (w.word + ' ' + w.arabic + ' ' + w.category).toLowerCase().includes(q))
+    .sort((a,b) => storySel.has(b.id) - storySel.has(a.id) || a.word.localeCompare(b.word, 'de'));
+  $('storyList').innerHTML = list.map(w => `<label class="pick"><input type="checkbox" value="${esc(w.id)}" ${storySel.has(w.id) ? 'checked' : ''}>
+    <b class="de">${esc(w.word)}</b><span>${esc(w.arabic)}</span></label>`).join('') || '<p class="empty">لا توجد كلمات</p>';
+  $('storyCount').textContent = `اخترت ${storySel.size} كلمة`;
+}
+function storyMode(picking){
+  $('storyPick').hidden = !picking; $('storyBody').hidden = picking;
+  $('storyGo').textContent = picking ? '✨ ولّد قصة' : '↩️ قصة جديدة';
+}
+$('storyBtn').onclick = () => { renderPicks(); storyMode(!story); open_('storyModal') };
+$('storySearch').oninput = renderPicks;
+$('storyList').onchange = e => {
+  e.target.checked ? storySel.add(e.target.value) : storySel.delete(e.target.value);
+  $('storyCount').textContent = `اخترت ${storySel.size} كلمة`;
+};
+$('storyClear').onclick = () => { storySel.clear(); renderPicks() };
+$('storyRandom').onclick = () => {
   const pool = words.filter(w => w.isNew);
-  if (pool.length < 5) return toast('تحتاج 5 كلمات 🆕 على الأقل');
-  for (let i = pool.length - 1; i > 0; i--) { const j = Math.random() * (i+1) | 0; [pool[i], pool[j]] = [pool[j], pool[i]] }
-  const pick = pool.slice(0, 5);
+  storySel.clear();
+  while (pool.length && storySel.size < 5) storySel.add(pool.splice(Math.random() * pool.length | 0, 1)[0].id);
+  $('storySearch').value = ''; renderPicks();
+};
+$('storyGo').onclick = () => {
+  if (!$('storyBody').hidden) { story = null; return storyMode(true) }
+  if (needKey()) return;
+  const pick = words.filter(w => storySel.has(w.id));
+  if (!pick.length) return toast('اختر كلمة واحدة على الأقل');
+  if (pick.length > 25) return toast('اختر 25 كلمة كحد أقصى');
   withBtn($('storyGo'), async () => {
-    story = await gemini([{text:`Write a short story (5-8 sentences) in simple A1 German that uses all of these words: ${pick.map(w => w.word).join(', ')}. Also give a short German title and an accurate Arabic translation of the story.`}],
-      {type:'OBJECT', properties:{title:S, german:S, arabic:S}, required:['title','german','arabic']});
+    story = await gemini([{text:`Write a short story in simple A1 German that uses all of these words: ${pick.map(w => w.word).join(', ')}. Use about ${Math.max(6, Math.min(16, pick.length + 3))} short sentences. Give a short German title, and return the story sentence by sentence, each with an accurate Arabic translation.`}],
+      {type:'OBJECT', properties:{title:S, sentences:{type:'ARRAY', items:{type:'OBJECT', properties:{de:S, ar:S}, required:['de','ar']}}}, required:['title','sentences']});
     $('storyBody').innerHTML = `<p class="note de">${pick.map(w => esc(w.word)).join(' • ')}</p>
-      <h3 class="de">${esc(story.title)}</h3><p class="de">${esc(story.german)}</p>
-      <div class="acts" style="margin-top:8px"><button class="ic" id="st1">🔊</button><button class="ic" id="st2">🐢</button><button class="ic" id="st3">⏹️</button></div>
-      <div class="sent"><p class="blur" id="stAr">${esc(story.arabic)}</p></div>`;
-    $('st1').onclick = () => speak(story.german, 1);
-    $('st2').onclick = () => speak(story.german, .65);
-    $('st3').onclick = () => speechSynthesis.cancel();
-    $('stAr').onclick = e => e.currentTarget.classList.toggle('show');
-  });
+      <h3 class="de">${esc(story.title)}</h3>
+      <div class="acts" style="margin-top:8px"><button class="ic" data-st="all" data-r="1">🔊</button><button class="ic" data-st="all" data-r="0.65">🐢</button><button class="ic" data-st="stop">⏹️</button></div>
+      ${story.sentences.map((x,i) => `<div class="ssent"><div style="flex:1"><div class="de">${esc(x.de)}</div><div class="blur" data-st="blur">${esc(x.ar)}</div></div>
+        <button class="ic" data-st="${i}" data-r="1">🔊</button><button class="ic" data-st="g${i}" title="تحليل القواعد">🧩</button></div>`).join('')}`;
+  }).then(() => storyMode(!story));
+};
+$('storyBody').onclick = e => {
+  const b = e.target.closest('[data-st]'); if (!b || !story) return;
+  const k = b.dataset.st;
+  if (k === 'blur') return b.classList.toggle('show');
+  if (k === 'stop') return speechSynthesis.cancel();
+  if (k === 'all') return speak(story.sentences.map(x => x.de).join(' '), +b.dataset.r);
+  if (k[0] === 'g') return openGrammar(story.sentences[k.slice(1)].de);
+  speak(story.sentences[k].de, 1);
 };
 
 /* ---------- Speech ---------- */
@@ -495,45 +647,97 @@ function similarity(a, b){
   const max = Math.max(a.length, b.length);
   return max ? Math.round((1 - levenshtein(a, b) / max) * 100) : 0;
 }
-let rec = null;
-function listen(w, type, btn){
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) return toast('التعرف على الصوت غير مدعوم هنا، جرّب Chrome');
-  if (rec) { rec.abort(); rec = null; return }
-  speechSynthesis?.cancel();
-  const art = w.article === 'plural' ? 'die' : w.article;
-  const targets = type === 'sentence' ? [w.sentence] : w.article === 'other' ? [w.word] : [art + ' ' + w.word];
-  const r = rec = new SR();
-  r.lang = 'de-DE'; r.maxAlternatives = 3; r.interimResults = false;
-  btn.classList.add('rec');
-  r.onresult = e => {
-    let best = {p:-1, heard:''};
-    for (const alt of e.results[0]) for (const t of targets) {
-      const p = similarity(alt.transcript, t);
-      if (p > best.p) best = {p, heard:alt.transcript};
-    }
-    const [cls, msg] = best.p >= 85 ? ['g','ممتاز! نطقك رائع 🎉'] : best.p >= 60 ? ['m','جيد، قريب جداً. حاول مرة أخرى 💪'] : ['b','لا بأس، استمع بالسرعة البطيئة 🐢 ثم أعد'];
-    scores[w.id] = {cls, text:`${best.p}% — ${msg} (سمعت: ${best.heard})`};
-    rec = null; render();
+let mic = null; // {id, type, state, rec, stream}
+function repaint(){ render(); renderCardModal() }
+function toWav(samples, rate){
+  const v = new DataView(new ArrayBuffer(44 + samples.length * 2));
+  const str = (o, t) => { for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)) };
+  str(0,'RIFF'); v.setUint32(4, 36 + samples.length * 2, true); str(8,'WAVEfmt ');
+  v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
+  v.setUint32(24,rate,true); v.setUint32(28,rate*2,true); v.setUint16(32,2,true); v.setUint16(34,16,true);
+  str(36,'data'); v.setUint32(40, samples.length * 2, true);
+  samples.forEach((x, i) => v.setInt16(44 + i*2, Math.max(-1, Math.min(1, x)) * 0x7fff, true));
+  const b = new Uint8Array(v.buffer); let bin = '';
+  for (let i = 0; i < b.length; i += 0x8000) bin += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+async function audioToWav(blob){
+  const AC = window.AudioContext || window.webkitAudioContext, ctx = new AC();
+  let buf;
+  try { buf = await ctx.decodeAudioData(await blob.arrayBuffer()) } finally { ctx.close() }
+  if (buf.duration < 0.3) throw new Error('التسجيل قصير جداً. اضغط 🎤، تكلم، ثم اضغط ⏹️');
+  const off = new OfflineAudioContext(1, Math.ceil(buf.duration * 16000), 16000);
+  const src = off.createBufferSource(); src.buffer = buf; src.connect(off.destination); src.start();
+  const data = (await off.startRendering()).getChannelData(0);
+  let peak = 0; for (const x of data) peak = Math.max(peak, Math.abs(x));
+  if (peak < 0.01) throw new Error('لم يصل أي صوت. تأكد أن المايكروفون الصحيح مختار وغير مكتوم');
+  return toWav(data, 16000);
+}
+const MIC_ERR = {
+  NotAllowedError:'المايكروفون ممنوع. اضغط على 🔒 بجانب رابط الموقع ← Microphone ← Allow، ثم أعد تحميل الصفحة',
+  NotFoundError:'لا يوجد مايكروفون متصل بالجهاز',
+  NotReadableError:'المايكروفون مستخدم من تطبيق آخر. أغلقه وحاول ثانية'
+};
+async function listen(w, type){
+  if (mic) {
+    if (mic.id === w.id && mic.type === type && mic.state === 'rec') mic.rec.stop();
+    else toast('أنهِ التسجيل الحالي أولاً');
+    return;
+  }
+  if (needKey()) return;
+  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder)
+    return toast('هذا المتصفح لا يسمح بالتسجيل. افتح رابط الموقع (https) في Chrome أو Safari مباشرة، وليس من داخل واتساب أو تيليغرام', 7000);
+  const m = mic = {id:w.id, type, state:'wait'};
+  repaint();
+  try { m.stream = await navigator.mediaDevices.getUserMedia({audio:true}) }
+  catch (e) { mic = null; repaint(); return toast(MIC_ERR[e.name] || 'تعذر تشغيل المايكروفون: ' + e.message, 8000) }
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  const chunks = [];
+  try { m.rec = new MediaRecorder(m.stream) }
+  catch (e) { m.stream.getTracks().forEach(t => t.stop()); mic = null; repaint(); return toast('تعذر بدء التسجيل: ' + e.message) }
+  m.rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data) };
+  m.rec.onstop = async () => {
+    clearTimeout(m.timer);
+    m.stream.getTracks().forEach(t => t.stop());
+    m.state = 'busy'; repaint();
+    const art = w.article === 'other' ? '' : (w.article === 'plural' ? 'die ' : w.article + ' ');
+    const target = type === 'sentence' ? w.sentence : art + w.word;
+    try {
+      const blob = new Blob(chunks, {type:m.rec.mimeType});
+      const wav = await audioToWav(blob);
+      const r = await gemini([{text:`You are a German pronunciation coach for an Arabic-speaking A1 learner.
+The learner was asked to say: ${JSON.stringify(target)}
+Listen to the recording. First transcribe what you actually hear; do not assume they said the target. Then compare it with standard German pronunciation.
+Return: heard (what they said), score (0-100; 0 if it is silence or unrelated speech), feedback (one short encouraging sentence in Arabic), and fixes: only the words that need work, each with a concrete tip in Arabic (which sound was wrong, how to place the mouth or tongue, a rough Arabic-letter approximation). Empty list if nothing needs work.`},
+        {inlineData:{mimeType:'audio/wav', data:wav}}],
+        {type:'OBJECT', properties:{heard:S, score:{type:'INTEGER'}, feedback:S, fixes:{type:'ARRAY', items:{type:'OBJECT', properties:{word:S, tip:S}, required:['word','tip']}}}, required:['heard','score','feedback','fixes']});
+      const score = Math.max(0, Math.min(100, Math.round(+r.score || 0)));
+      if (scores[w.id]) URL.revokeObjectURL(scores[w.id].url);
+      scores[w.id] = {...r, fixes:r.fixes || [], score, cls:score >= 85 ? 'g' : score >= 60 ? 'm' : 'b', url:URL.createObjectURL(blob)};
+    } catch (e) { console.error(e); toast('خطأ: ' + e.message, 7000) }
+    mic = null; repaint();
   };
-  r.onerror = e => toast(e.error === 'not-allowed' ? 'اسمح للموقع باستخدام الميكروفون' : e.error === 'no-speech' ? 'لم أسمع شيئاً، حاول ثانية' : 'خطأ في الميكروفون: ' + e.error);
-  r.onend = () => { rec = null; btn.classList.remove('rec') };
-  r.start();
+  m.rec.start(); m.state = 'rec';
+  m.timer = setTimeout(() => m.rec.state === 'recording' && m.rec.stop(), 20000);
+  repaint();
+  toast(type === 'sentence' ? '🔴 اقرأ الجملة، ثم اضغط ⏹️' : '🔴 قل الكلمة، ثم اضغط ⏹️');
 }
 
 /* ---------- Card actions ---------- */
 let editing = null;
-$('grid').addEventListener('click', e => {
-  const b = e.target.closest('[data-act]'); if (!b || b.tagName === 'SELECT') return;
+document.addEventListener('click', e => {
+  const b = e.target.closest('.card [data-act]'); if (!b || b.tagName === 'SELECT') return;
   const w = words.find(x => x.id === b.closest('.card').dataset.id); if (!w) return;
   switch (b.dataset.act) {
     case 'say': {
       const art = w.article === 'other' ? '' : (w.article === 'plural' ? 'die ' : w.article + ' ');
       speak(b.dataset.t === 'sentence' ? w.sentence : art + w.word, +b.dataset.r); break;
     }
-    case 'mic': listen(w, b.dataset.t, b); break;
+    case 'mic': listen(w, b.dataset.t); break;
+    case 'conj': openConj(w); break;
+    case 'grammar': openGrammar(w.sentence); break;
     case 'reveal': revealed.has(w.id) ? revealed.delete(w.id) : revealed.add(w.id); b.classList.toggle('show'); break;
-    case 'guess': answers[w.id] = b.dataset.a; render(); break;
+    case 'guess': answers[w.id] = b.dataset.a; repaint(); break;
     case 'del': if (confirm(`حذف «${w.word}» عندك وعند شريكك؟`)) mutate({action:'delete', id:w.id}); break;
     case 'edit':
       editing = w.id;
@@ -549,8 +753,8 @@ $('grid').addEventListener('click', e => {
       });
   }
 });
-$('grid').addEventListener('change', e => {
-  if (e.target.dataset.act !== 'mastery') return;
+document.addEventListener('change', e => {
+  if (e.target.dataset.act !== 'mastery' || !e.target.closest('.card')) return;
   const v = e.target.value;
   update(e.target.closest('.card').dataset.id, v === 'mastered' ? {mastery:v, isNew:false} : {mastery:v});
 });
@@ -607,6 +811,373 @@ function importSetup(){
   history.replaceState(null, '', base());
 }
 window.addEventListener('hashchange', importSetup);
+
+/* ---------- Views, card modal, table ---------- */
+let view = 'cards', modalId = null;
+function showView(v){
+  view = v;
+  for (const x of ['cards','table','review']) $('view-' + x).hidden = x !== v;
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.view === v));
+  if (v === 'table') renderTable();
+  if (v === 'review') { rvMode = 'home'; renderReview() }
+}
+document.querySelector('.tabs').onclick = e => { const t = e.target.closest('[data-view]'); if (t) showView(t.dataset.view) };
+function onDataChange(){
+  renderCardModal();
+  if (view === 'table') renderTable();
+  if (view === 'review' && rvMode === 'home' && !document.activeElement?.closest('#rv')) renderReview();
+}
+function renderCardModal(){
+  if (!modalId || !$('cardModal').classList.contains('open')) return;
+  const w = words.find(x => x.id === modalId);
+  if (!w) return close_('cardModal');
+  $('cardBody').innerHTML = card(w, true);
+}
+function openCard(id){ modalId = id; open_('cardModal'); renderCardModal() }
+let tSort = {k:'word', d:1};
+function tableRows(){
+  const q = $('tSearch').value.trim().toLowerCase(), a = $('tArt').value, c = $('tCat').value;
+  return words.filter(w => (!a || w.article === a) && (!c || w.category === c) &&
+    (!q || [w.word, w.plural, w.arabic, w.category, w.sentence].join(' ').toLowerCase().includes(q)))
+    .sort((x,y) => tSort.d * String(x[tSort.k] || '').localeCompare(String(y[tSort.k] || ''), tSort.k === 'arabic' ? 'ar' : 'de'));
+}
+function renderTable(){
+  const cats = [...new Set(words.map(w => w.category).filter(Boolean))].sort(), cur = $('tCat').value;
+  $('tCat').innerHTML = '<option value="">كل التصنيفات</option>' + cats.map(c => `<option ${c===cur?'selected':''}>${esc(c)}</option>`).join('');
+  const rows = tableRows();
+  $('tCount').textContent = `${rows.length} من ${words.length} كلمة. اضغط على أي صف لتفتح بطاقته.`;
+  document.querySelectorAll('#tblWords th[data-sort]').forEach(th => {
+    th.textContent = th.textContent.replace(/ [▲▼]$/, '') + (th.dataset.sort === tSort.k ? (tSort.d > 0 ? ' ▲' : ' ▼') : '');
+  });
+  $('tBody').innerHTML = rows.map(w => { const art = ART.includes(w.article) ? w.article : 'other'; return `<tr data-id="${esc(w.id)}" class="${art}">
+    <td><b class="de">${esc(w.word)}</b></td><td><span class="badge">${LABEL[art]}</span></td>
+    <td><span class="de">${esc(w.plural || '—')}</span></td><td>${esc(w.arabic)}</td><td>${esc(w.category)}</td>
+    <td style="white-space:nowrap">${MASTERY[w.mastery] || MASTERY.new}</td><td><button class="ic" data-say>🔊</button></td></tr>` }).join('');
+}
+$('tblWords').onclick = e => {
+  const th = e.target.closest('th[data-sort]');
+  if (th) { tSort = {k:th.dataset.sort, d:tSort.k === th.dataset.sort ? -tSort.d : 1}; return renderTable() }
+  const tr = e.target.closest('tr[data-id]'); if (!tr) return;
+  const w = words.find(x => x.id === tr.dataset.id); if (!w) return;
+  if (e.target.closest('[data-say]')) return speak(fullWord(w), 1);
+  openCard(w.id);
+};
+$('tSearch').oninput = renderTable;
+$('tArt').onchange = $('tCat').onchange = renderTable;
+$('tCsv').onclick = () => {
+  const cell = v => { let t = String(v ?? ''); if (/^[=+\-@]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"' };
+  const f = ['article','word','plural','arabic','category','sentence','sentenceAr','mastery'];
+  download('menschen-words.csv', '﻿' + [f.join(','), ...tableRows().map(w => f.map(k => cell(w[k])).join(','))].join('\r\n'), 'text/csv');
+};
+function download(name, text, type){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+const fullWord = w => (w.article === 'other' ? '' : (w.article === 'plural' ? 'die ' : w.article + ' ')) + w.word;
+
+/* ---------- Grammar analysis ---------- */
+const grammarCache = new Map();
+let gReq = 0;
+function openGrammar(sentence){
+  $('gInput').value = sentence || ''; $('gBody').innerHTML = '';
+  open_('grammarModal');
+  if (sentence) analyse();
+}
+async function analyse(){
+  const t = $('gInput').value.trim();
+  if (!t || needKey()) return;
+  const req = ++gReq;
+  $('gBody').innerHTML = '<p class="empty">⏳ جارٍ التحليل...</p>';
+  try {
+    let r = grammarCache.get(t);
+    if (!r) {
+      r = await gemini([{text:`You are a German grammar teacher. Explain in clear Arabic, for an A1 Arabic-speaking learner, the grammar of this German sentence: ${JSON.stringify(t)}
+Return: translation (Arabic); structure (the word-order pattern of this sentence with German labels and their Arabic names, e.g. Subjekt + Verb (Position 2) + ...); words (every word in order, with its type in Arabic, form = case/gender/number or person/tense as applicable in Arabic, and role in the sentence in Arabic); rules (the grammar and word-order rules this sentence applies, each explained in Arabic with why); example (one new German sentence built on the same pattern, followed by its Arabic translation).`}],
+        {type:'OBJECT', properties:{translation:S, structure:S, example:S, rules:{type:'ARRAY', items:S},
+          words:{type:'ARRAY', items:{type:'OBJECT', properties:{word:S, type:S, form:S, role:S}, required:['word','type','form','role']}}},
+         required:['translation','structure','words','rules','example']});
+      grammarCache.set(t, r);
+    }
+    if (req !== gReq) return;
+    $('gBody').innerHTML = `<h3>الترجمة</h3><p>${esc(r.translation)}</p>
+      <h3>تركيب الجملة</h3><div class="formula" dir="auto">${esc(r.structure)}</div>
+      <h3>كلمة كلمة</h3><div class="tblwrap"><table class="t"><thead><tr><th>الكلمة</th><th>النوع</th><th>الصيغة</th><th>دورها</th></tr></thead>
+      <tbody>${r.words.map(x => `<tr><td><b class="de">${esc(x.word)}</b></td><td>${esc(x.type)}</td><td>${esc(x.form)}</td><td>${esc(x.role)}</td></tr>`).join('')}</tbody></table></div>
+      <h3>القواعد المستخدمة</h3><ol class="rules">${r.rules.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+      <h3>مثال على نفس القاعدة</h3><div class="formula" dir="auto">${esc(r.example)}</div>`;
+  } catch (e) { if (req === gReq) $('gBody').innerHTML = `<p class="empty">خطأ: ${esc(e.message)}</p>` }
+}
+$('gGo').onclick = analyse;
+$('gInput').onkeydown = e => { if (e.key === 'Enter') analyse() };
+$('grammarBtn').onclick = () => openGrammar('');
+
+/* ---------- Verb conjugation ---------- */
+const CONJ_KEY = 'menschen_conj';
+let conj = store.json(CONJ_KEY, {});
+function isVerb(w){
+  return w.article === 'other' && /^(sich )?[a-zäöüß]+n$/.test(String(w.word).trim()) && /^(أن )?ي/.test(String(w.arabic).trim());
+}
+const P6 = {type:'OBJECT', properties:{ich:S,du:S,er:S,wir:S,ihr:S,sie:S}, required:['ich','du','er','wir','ihr','sie']};
+const CONJ_SCHEMA = {type:'ARRAY', items:{type:'OBJECT', properties:{infinitive:S, note:S, praesens:P6, praeteritum:P6, perfekt:P6, futur:P6,
+  imperativ:{type:'OBJECT', properties:{du:S,ihr:S,Sie:S}, required:['du','ihr','Sie']}},
+  required:['infinitive','note','praesens','praeteritum','perfekt','futur','imperativ']}};
+async function fetchConj(list){
+  const r = await gemini([{text:`Conjugate these German verbs: ${JSON.stringify(list)}.
+Return one item per verb, in the same order, with infinitive exactly as given. For praesens, praeteritum, perfekt and futur (Futur I) give the conjugated verb form WITHOUT the pronoun (e.g. "komme", "bin gekommen", "werde kommen"); keys: ich, du, er (er/sie/es), wir, ihr, sie (sie/Sie). imperativ: full imperative forms, "—" if the verb has none. note: one short line in Arabic (regular or irregular, haben or sein, separable or not).`}], CONJ_SCHEMA);
+  r.forEach((c, i) => {
+    const name = list.length === r.length ? list[i] : list.find(v => v === c.infinitive);
+    if (name && c.praesens && c.perfekt) conj[norm(name)] = c;
+  });
+  store.set(CONJ_KEY, JSON.stringify(conj));
+}
+const PRON = {ich:'ich', du:'du', er:'er/sie/es', wir:'wir', ihr:'ihr', sie:'sie/Sie'};
+const TENSES = {praesens:'Präsens — المضارع', praeteritum:'Präteritum — الماضي البسيط', perfekt:'Perfekt — الماضي التام', futur:'Futur I — المستقبل'};
+let cjWord = null;
+async function openConj(w, redo){
+  cjWord = w; open_('conjModal');
+  const k = norm(w.word);
+  if (redo || !conj[k]) {
+    if (needKey()) return close_('conjModal');
+    $('cjBody').innerHTML = '<p class="empty">⏳ جارٍ تحضير التصريفات...</p>';
+    try { await fetchConj([w.word]); if (!conj[k]) throw new Error('لم تصل التصريفات، حاول ثانية') }
+    catch (e) { if (cjWord === w) $('cjBody').innerHTML = `<p class="empty">خطأ: ${esc(e.message)}</p>`; return }
+  }
+  if (cjWord !== w) return;
+  const c = conj[k];
+  $('cjBody').innerHTML = `<div class="formula"><b class="de" style="font-size:22px">${esc(w.word)}</b> ${esc(w.arabic)}<div class="note">${esc(c.note)}</div></div>
+    <div class="cj">${Object.entries(TENSES).map(([t, label]) => `<section><b>${label}</b>${Object.entries(PRON).map(([p, pl]) =>
+      `<button data-speak="${esc(p + ' ' + c[t][p])}">${pl} <strong>${esc(c[t][p])}</strong></button>`).join('')}</section>`).join('')}
+    <section><b>Imperativ — الأمر</b>${['du','ihr','Sie'].map(p => `<button data-speak="${esc(c.imperativ[p])}">(${p}) <strong>${esc(c.imperativ[p])}</strong></button>`).join('')}</section></div>
+    <p class="note">اضغط على أي تصريف لتسمع نطقه.</p>`;
+}
+$('cjBody').onclick = e => { const b = e.target.closest('[data-speak]'); if (b) speak(b.dataset.speak, .85) };
+$('cjRedo').onclick = () => cjWord && openConj(cjWord, true);
+
+/* ---------- Spaced repetition (Anki's SM-2 scheduler, default settings) ---------- */
+const SRS = {learn:[1,10], relearn:[10], gradIvl:1, easyIvl:4, ease:2.5, minEase:1.3, hardMul:1.2, easyBonus:1.3, ahead:20*60e3, maxIvl:36500};
+const DAY = 864e5, MIN = 60e3;
+function dayNum(ms){ // local calendar day, rolls over at 4 AM like Anki
+  const d = new Date(ms); d.setHours(d.getHours() - 4);
+  return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY);
+}
+function schedule(c, rating, now){
+  const today = dayNum(now);
+  c = c ? {...c} : {st:'new', step:0, ivl:0, ease:SRS.ease, due:0, lapses:0};
+  const wait = (st, step, min) => ({...c, st, step, due:now + min * MIN});
+  const review = ivl => { ivl = Math.min(SRS.maxIvl, Math.max(1, Math.round(ivl))); return {...c, st:'review', step:0, ivl, due:today + ivl} };
+  if (c.st === 'new' || c.st === 'learn') {
+    const s = SRS.learn, i = c.st === 'new' ? 0 : c.step;
+    if (rating === 1) return wait('learn', 0, s[0]);
+    if (rating === 2) return wait('learn', i, i === 0 ? (s[0] + s[1]) / 2 : s[i]);
+    if (rating === 3) return i + 1 < s.length ? wait('learn', i + 1, s[i + 1]) : review(SRS.gradIvl);
+    return review(SRS.easyIvl);
+  }
+  if (c.st === 'relearn') {
+    if (rating === 1) return wait('relearn', 0, SRS.relearn[0]);
+    if (rating === 2) return wait('relearn', 0, SRS.relearn[0] * 1.5);
+    return review(rating === 3 ? c.ivl : c.ivl + 1);
+  }
+  const late = Math.max(0, today - c.due), e = c.ease;
+  if (rating === 1) return {...c, st:'relearn', step:0, ivl:1, lapses:c.lapses + 1, ease:Math.max(SRS.minEase, e - .2), due:now + SRS.relearn[0] * MIN};
+  const hard = Math.max(c.ivl + 1, Math.round(c.ivl * SRS.hardMul));
+  const good = Math.max(hard + 1, Math.round((c.ivl + late / 2) * e));
+  const easy = Math.max(good + 1, Math.round((c.ivl + late) * e * SRS.easyBonus));
+  if (rating === 2) { c.ease = Math.max(SRS.minEase, e - .15); return review(hard) }
+  if (rating === 3) return review(good);
+  c.ease = e + .15; return review(easy);
+}
+function fmtNext(c, now){
+  if (c.st !== 'review') { const m = (c.due - now) / MIN; return m < 60 ? Math.round(m) + 'm' : Math.round(m / 60) + 'h' }
+  const d = c.ivl; return d < 30 ? d + 'd' : d < 365 ? +(d / 30).toFixed(1) + 'mo' : +(d / 365).toFixed(1) + 'y';
+}
+const SRS_KEY = 'menschen_srs';
+let srs = Object.assign({cards:{}, days:{}, opts:{}}, store.json(SRS_KEY, {}));
+srs.opts = Object.assign({newPerDay:20, revPerDay:200, de2ar:true, ar2de:false, article:true, conj:true, cat:''}, srs.opts);
+function saveSrs(){
+  try { localStorage.setItem(SRS_KEY, JSON.stringify(srs)) } catch { toast('تعذر حفظ تقدم المراجعة في هذا المتصفح!', 6000) }
+}
+function deck(){
+  const o = srs.opts, out = [];
+  for (const w of words) {
+    if (o.cat && w.category !== o.cat) continue;
+    const add = t => out.push({id:w.id + '|' + t, t, w});
+    if (o.de2ar) add('de2ar');
+    if (o.ar2de) add('ar2de');
+    if (o.article && ['der','die','das'].includes(w.article)) add('article');
+    if (o.conj && isVerb(w) && conj[norm(w.word)]) { add('du'); add('perfekt') }
+  }
+  return out;
+}
+const hash = t => { let h = 2166136261; for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619); return h >>> 0 };
+function queues(now){
+  const today = dayNum(now), d = srs.days[today] || {n:0, r:0, all:0};
+  const q = {learn:[], ahead:[], rev:[], nw:[]};
+  for (const x of deck()) {
+    const c = srs.cards[x.id];
+    if (c?.susp) continue;
+    if (!c || c.st === 'new') q.nw.push(x);
+    else if (c.st === 'review') { if (c.due <= today) q.rev.push(x) }
+    else if (c.due <= now) q.learn.push(x);
+    else q.ahead.push(x);
+  }
+  const rnd = (a, b) => hash(a.id + today) - hash(b.id + today);
+  q.rev.sort(rnd); q.nw.sort(rnd);
+  q.rev = q.rev.slice(0, Math.max(0, srs.opts.revPerDay - d.r));
+  q.nw = q.nw.slice(0, Math.max(0, srs.opts.newPerDay - d.n));
+  const due = (a, b) => srs.cards[a.id].due - srs.cards[b.id].due;
+  q.learn.sort(due); q.ahead.sort(due);
+  return q;
+}
+function nextCard(now){
+  const q = queues(now);
+  if (q.learn.length) return q.learn[0];
+  if (q.rev.length && q.nw.length) { // spread new cards among reviews
+    const d = srs.days[dayNum(now)] || {n:0, r:0};
+    return (d.n + 1) / (d.n + q.nw.length + 1) < (d.r + 1) / (d.r + q.rev.length + 1) ? q.nw[0] : q.rev[0];
+  }
+  if (q.rev.length || q.nw.length) return q.rev[0] || q.nw[0];
+  return q.ahead.find(x => srs.cards[x.id].due - now <= SRS.ahead) || null;
+}
+let rvMode = 'home', cur = null, flipped = false, undoStack = [];
+function answer(rating){
+  if (!cur || !flipped) return;
+  const now = Date.now(), today = dayNum(now), old = srs.cards[cur.id];
+  undoStack.push({id:cur.id, card:old, day:today, stats:srs.days[today] && {...srs.days[today]}});
+  if (undoStack.length > 50) undoStack.shift();
+  const d = srs.days[today] ||= {n:0, r:0, all:0};
+  if (!old || old.st === 'new') d.n++; else if (old.st === 'review') d.r++;
+  d.all++;
+  srs.cards[cur.id] = schedule(old, rating, now);
+  saveSrs(); advance();
+}
+function advance(){ cur = nextCard(Date.now()); flipped = false; renderReview() }
+function undo(){
+  const u = undoStack.pop(); if (!u) return;
+  if (u.card) srs.cards[u.id] = u.card; else delete srs.cards[u.id];
+  if (u.stats) srs.days[u.day] = u.stats; else delete srs.days[u.day];
+  saveSrs();
+  cur = deck().find(x => x.id === u.id) || nextCard(Date.now()); flipped = false; renderReview();
+}
+function faces(x){
+  const w = x.w, de = t => `class="${t} de"`, c = conj[norm(w.word)];
+  const ex = w.sentence ? `<div ${de('ex')}>${esc(w.sentence)}</div><div class="ex">${esc(w.sentenceAr)}</div>` : '';
+  switch (x.t) {
+    case 'de2ar': return {hint:'ما معنى هذه الكلمة؟', q:`<div ${de('q')}>${esc(w.word)}</div>`, a:`<div class="a">${esc(w.arabic)}</div><div ${de('ex')}>${esc(fullWord(w))}</div>${ex}`, say:fullWord(w)};
+    case 'ar2de': return {hint:'كيف تقولها بالألمانية؟', q:`<div class="q">${esc(w.arabic)}</div>`, a:`<div ${de('a')}>${esc(fullWord(w))}</div>${ex}`, say:fullWord(w)};
+    case 'article': return {hint:'ما أداة هذه الكلمة؟ der / die / das', q:`<div ${de('q')}>___ ${esc(w.word)}</div><div>${esc(w.arabic)}</div>`, a:`<div ${de('a')}>${esc(fullWord(w))}</div>${w.plural ? `<div ${de('ex')}>Pl. die ${esc(w.plural)}</div>` : ''}${ex}`, say:fullWord(w)};
+    case 'du': return {hint:'صرّف في المضارع (Präsens)', q:`<div ${de('q')}>${esc(w.word)}</div><div ${de('ex')}>du ... &nbsp;|&nbsp; er ...</div>`, a:`<div ${de('a')}>du ${esc(c.praesens.du)}<br>er ${esc(c.praesens.er)}</div><div class="ex">${esc(w.arabic)}</div>`, say:`du ${c.praesens.du}. er ${c.praesens.er}`};
+    default: return {hint:'صرّف في الماضي التام (Perfekt)', q:`<div ${de('q')}>${esc(w.word)}</div><div ${de('ex')}>ich ...</div>`, a:`<div ${de('a')}>ich ${esc(c.perfekt.ich)}</div><div class="ex">${esc(w.arabic)}</div>`, say:'ich ' + c.perfekt.ich};
+  }
+}
+function heat(){
+  const today = dayNum(Date.now());
+  let cells = '', streak = 0;
+  for (let i = 90; i >= 0; i--) { const n = srs.days[today - i]?.all || 0; cells += `<i class="${n >= 50 ? 'h3' : n >= 15 ? 'h2' : n ? 'h1' : ''}" title="${n}"></i>` }
+  for (let d = srs.days[today]?.all ? today : today - 1; srs.days[d]?.all; d--) streak++;
+  return `<div class="panel" style="text-align:center">🔥 أيام متتالية: <b>${streak}</b> &nbsp;•&nbsp; راجعت اليوم: <b>${srs.days[today]?.all || 0}</b><div class="heat">${cells}</div></div>`;
+}
+function renderReview(){
+  const now = Date.now(), q = queues(now), box = $('rv');
+  const counts = k => `<div class="cnt"><span class="n ${k==='new'?'cur':''}" title="جديدة">${q.nw.length}</span><span class="l ${k==='learn'?'cur':''}" title="قيد التعلم">${q.learn.length + q.ahead.length}</span><span class="r ${k==='review'?'cur':''}" title="مراجعة">${q.rev.length}</span></div>`;
+  if (rvMode === 'study' && cur) {
+    cur.w = words.find(w => w.id === cur.w.id);
+    if (!cur.w) { cur = nextCard(now); flipped = false }
+  }
+  if (rvMode === 'study' && cur) {
+    const c = srs.cards[cur.id], f = faces(cur);
+    const kind = !c || c.st === 'new' ? 'new' : c.st === 'review' ? 'review' : 'learn';
+    const names = ['Again<br>مرة أخرى','Hard<br>صعب','Good<br>جيد','Easy<br>سهل'];
+    box.innerHTML = `${counts(kind)}
+      <div class="flash"><div class="hint">${f.hint}</div>${f.q}
+        ${flipped ? `<hr>${f.a}<div><button class="ic" data-rv="say">🔊</button></div>` : ''}</div>
+      ${flipped ? `<div class="rate">${[1,2,3,4].map(r => `<button class="r${r}" data-rv="${r}"><small>${fmtNext(schedule(c, r, now), now)}</small>${names[r-1]}</button>`).join('')}</div>`
+        : '<button class="btn primary show-btn" data-rv="flip">إظهار الجواب (Space)</button>'}
+      <div class="rvtools"><button class="btn" data-rv="home">← رجوع</button>
+        <button class="btn" data-rv="undo" ${undoStack.length ? '' : 'disabled'}>↩️ تراجع</button>
+        <button class="btn" data-rv="card">📇 البطاقة الكاملة</button>
+        <button class="btn" data-rv="susp">⏸️ تعليق</button></div>`;
+    return;
+  }
+  if (rvMode === 'study') {
+    const wait = q.ahead.length ? `<p class="note">عندك ${q.ahead.length} بطاقة قيد التعلم سترجع لاحقاً اليوم.</p>` : '';
+    box.innerHTML = `<div class="flash"><div class="q">🎉</div><b>خلصت مراجعة هذه المجموعة حالياً!</b>${wait}</div>
+      <div class="rvtools"><button class="btn primary" data-rv="home">← رجوع</button>${undoStack.length ? '<button class="btn" data-rv="undo">↩️ تراجع</button>' : ''}</div>`;
+    return;
+  }
+  const o = srs.opts, cats = [...new Set(words.map(w => w.category).filter(Boolean))].sort();
+  const missing = words.filter(w => isVerb(w) && !conj[norm(w.word)]).length;
+  const susp = Object.values(srs.cards).filter(c => c.susp).length;
+  const chk = (k, l) => `<label class="opt"><input type="checkbox" data-opt="${k}" ${o[k] ? 'checked' : ''}> ${l}</label>`;
+  box.innerHTML = `<div class="panel" style="margin-top:0;text-align:center"><b>بطاقات اليوم</b>${counts()}
+      <p class="note">🔵 جديدة &nbsp; 🔴 قيد التعلم &nbsp; 🟢 مراجعة</p>
+      <button class="btn primary show-btn" data-rv="start">▶️ ابدأ المراجعة</button></div>
+    ${heat()}
+    <div class="panel"><b>بماذا أختبرك؟</b>
+      ${chk('de2ar','معنى الكلمة (ألماني ← عربي)')}${chk('ar2de','الكلمة بالألمانية (عربي ← ألماني)')}${chk('article','الأداة der / die / das')}${chk('conj','تصريف الأفعال (Präsens + Perfekt)')}
+      ${o.conj && missing ? `<div class="formula">${missing} فعل بحاجة لتحضير تصريفاته قبل أن يدخل المراجعة.<br><button class="btn" data-rv="prep" style="margin-top:6px">✨ حضّر التصريفات</button></div>` : ''}
+      <label class="opt">التصنيف <select class="field" data-opt="cat"><option value="">كل التصنيفات</option>${cats.map(c => `<option ${c === o.cat ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></label>
+      <label class="opt">بطاقات جديدة باليوم <input class="field" type="number" min="0" data-opt="newPerDay" value="${o.newPerDay}"></label>
+      <label class="opt">أقصى مراجعات باليوم <input class="field" type="number" min="0" data-opt="revPerDay" value="${o.revPerDay}"></label>
+    </div>
+    <div class="panel"><b>تقدمك</b><p class="note">تقدم المراجعة خاص بك ومحفوظ في هذا المتصفح (لا يختلط مع تقدم شريكك). لنقله لجهاز آخر: صدّره هنا واستورده هناك.</p>
+      <div class="rvtools" style="justify-content:flex-start"><button class="btn" data-rv="export">⬇️ تصدير التقدم</button>
+      <button class="btn" data-rv="import">⬆️ استيراد</button>
+      ${susp ? `<button class="btn" data-rv="unsusp">▶️ إلغاء تعليق ${susp} بطاقة</button>` : ''}
+      <input type="file" id="rvFile" accept=".json,application/json" hidden></div></div>`;
+}
+$('rv').onclick = e => {
+  const b = e.target.closest('[data-rv]'); if (!b) return;
+  const a = b.dataset.rv;
+  b.blur();
+  if (/^[1-4]$/.test(a)) return answer(+a);
+  switch (a) {
+    case 'start':
+      if (!deck().length) return toast('لا توجد بطاقات. أضف كلمات أو فعّل نوع اختبار');
+      rvMode = 'study'; undoStack = []; return advance();
+    case 'flip': flipped = true; return renderReview();
+    case 'say': return speak(faces(cur).say, 1);
+    case 'home': rvMode = 'home'; return renderReview();
+    case 'undo': return undo();
+    case 'card': return openCard(cur.w.id);
+    case 'susp':
+      undoStack.push({id:cur.id, card:srs.cards[cur.id], day:dayNum(Date.now()), stats:srs.days[dayNum(Date.now())] && {...srs.days[dayNum(Date.now())]}});
+      srs.cards[cur.id] = {st:'new', step:0, ivl:0, ease:SRS.ease, due:0, lapses:0, ...srs.cards[cur.id], susp:true};
+      saveSrs(); return advance();
+    case 'unsusp': Object.values(srs.cards).forEach(c => delete c.susp); saveSrs(); return renderReview();
+    case 'prep':
+      if (needKey()) return;
+      return withBtn(b, async () => {
+        const list = [...new Set(words.filter(w => isVerb(w) && !conj[norm(w.word)]).map(w => w.word))];
+        for (let i = 0; i < list.length; i += 8) await fetchConj(list.slice(i, i + 8));
+      }).then(renderReview);
+    case 'export': return download('menschen-progress.json', JSON.stringify({cards:srs.cards, days:srs.days, opts:srs.opts}), 'application/json');
+    case 'import': return $('rvFile').click();
+  }
+};
+$('rv').onchange = async e => {
+  if (e.target.id === 'rvFile') {
+    try {
+      const d = JSON.parse(await e.target.files[0].text());
+      if (!d || typeof d.cards !== 'object' || typeof d.days !== 'object') throw 0;
+      if (!confirm('سيُستبدل تقدمك في هذا المتصفح بالتقدم الموجود في الملف. متابعة؟')) return;
+      srs = {cards:d.cards, days:d.days, opts:{...srs.opts, ...d.opts}}; saveSrs(); toast('تم الاستيراد ✅');
+    } catch { toast('الملف غير صالح') }
+    return renderReview();
+  }
+  const k = e.target.dataset.opt; if (!k) return;
+  srs.opts[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.type === 'number' ? Math.max(0, parseInt(e.target.value) || 0) : e.target.value;
+  saveSrs(); e.target.blur(); renderReview();
+};
+document.addEventListener('keydown', e => {
+  if (view !== 'review' || rvMode !== 'study' || !cur || e.repeat || e.target.closest('input,textarea,select') || document.querySelector('.modal.open')) return;
+  if ((e.ctrlKey || e.metaKey) && e.code === 'KeyZ') { e.preventDefault(); return undo() }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.code === 'Space' || e.code === 'Enter') {
+    e.preventDefault();
+    if (!flipped) { flipped = true; renderReview() } else answer(3);
+  } else if (flipped && /^[1-4]$/.test(e.key)) answer(+e.key);
+});
 
 /* ---------- Seed data: article|word|plural|arabic|sentence|sentenceAr ---------- */
 const SEED = {
