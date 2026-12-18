@@ -279,14 +279,14 @@ table.t{border-collapse:collapse;width:100%;font-size:14px}
   <input class="field" id="keyInput" type="password" dir="ltr" placeholder="الصق المفتاح هنا" autocomplete="off">
   <p class="note">يُحفظ في هذا المتصفح فقط. احصل عليه من <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a></p>
   <label>النموذج</label>
-  <input class="field" id="modelInput" dir="ltr">
+  <input class="field" id="modelInput" dir="ltr" list="dl-gemini">
   <p class="note">إذا لم يكن النموذج متاحاً، يُستخدم gemini-3.5-flash-lite تلقائياً.</p>
   <label>مفتاح ChatGPT (OpenAI) API</label>
   <input class="field" id="openaiKeyInput" type="password" dir="ltr" autocomplete="off">
-  <label>نموذج ChatGPT</label><input class="field" id="openaiModelInput" dir="ltr">
+  <label>نموذج ChatGPT</label><input class="field" id="openaiModelInput" dir="ltr" list="dl-openai">
   <label>مفتاح DeepSeek API</label>
   <input class="field" id="deepseekKeyInput" type="password" dir="ltr" autocomplete="off">
-  <label>نموذج DeepSeek</label><input class="field" id="deepseekModelInput" dir="ltr">
+  <label>نموذج DeepSeek</label><input class="field" id="deepseekModelInput" dir="ltr" list="dl-deepseek">
   <label>رابط Apps Script</label>
   <input class="field" id="urlInput" dir="ltr">
   <label>كلمة سر قاعدة البيانات (اختياري، نفس ACCESS_TOKEN)</label>
@@ -296,8 +296,11 @@ table.t{border-collapse:collapse;width:100%;font-size:14px}
     <button class="btn" data-close>إغلاق</button>
     <button class="btn" id="copyLink">🔗 رابط الموقع فقط</button>
     <button class="btn" id="copySetup">🔐 رابط إعداد مع المفتاح</button>
+    <button class="btn" id="testBtn">🔌 اختبار الاتصال</button>
     <button class="btn" id="namesBtn">👥 أسماء الملفات</button>
   </div>
+  <datalist id="dl-gemini"></datalist><datalist id="dl-openai"></datalist><datalist id="dl-deepseek"></datalist>
+  <div id="testOut" class="note" style="white-space:pre-wrap;line-height:1.9"></div>
   <p class="note">⚠️ «رابط الإعداد» يحتوي المفتاح وكلمة السر. أرسله لشريكك في رسالة خاصة فقط.</p>
 </div></div>
 
@@ -406,7 +409,7 @@ table.t{border-collapse:collapse;width:100%;font-size:14px}
 
 <script>
 'use strict';
-const DEFAULT_URL = 'https://script.google.com/macros/s/AKfycbwxyi0DylLHm5u8Al3-Djgonc5AWgKuzQZ6BjqfWCSl55SsrA0dLF8sDVzqHKLKeHw3/exec';
+const DEFAULT_URL = 'https://script.google.com/macros/s/AKfycbyL4sLlb9O_hoGXmjMsZjaKu75lCKpDViWI5_qbNQ2puH-o_g-rGSdmTz8gmwXRL_B0/exec';
 const DEFAULT_MODEL = 'gemini-3.8-flash', FALLBACK_MODEL = 'gemini-3.5-flash-lite';
 const DEFAULT_TOKEN = '001122';
 const K = {key:'menschen_gemini_key', model:'menschen_model', url:'menschen_script_url', token:'menschen_token', cache:'menschen_words', queue:'menschen_queue'};
@@ -481,7 +484,7 @@ async function api(op){
     : {method:'GET'};
   const since = Date.now() - lastFull < 120000 ? version : ''; // تحميل كامل كل دقيقتين لالتقاط التعديلات اليدوية بالشيت
   const full = op ? url : url + '?t=' + Date.now() + '&token=' + encodeURIComponent(token) + '&profile=' + profile + '&v=' + encodeURIComponent(since);
-  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 60000);
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), op?.raw ? 120000 : 60000);
   try {
     let r, d;
     try { r = await fetch(full, {...opts, signal:ctl.signal}) }
@@ -489,7 +492,7 @@ async function api(op){
     try { d = await r.json() }
     catch { throw new Error(`السكربت أرجع صفحة بدل البيانات (HTTP ${r.status}). غالباً الرابط خاطئ أو صلاحية النشر ليست Anyone`) }
     if (!d.ok) { const e = new Error(d.error); e.server = true; throw e }
-    if (!d.unchanged && !Array.isArray(d.words)) throw new Error('bad response');
+    if (!d.unchanged && !op?.raw && !Array.isArray(d.words)) throw new Error('bad response');
     return d;
   } finally { clearTimeout(timer) }
 }
@@ -660,10 +663,11 @@ function card(w, inModal){
 }
 
 /* ---------- Gemini ---------- */
+const aiLog = [];
 const PROVIDERS = {
-  gemini:{name:'Gemini', key:K.key, caps:['text','image','pdf','audio']},
-  openai:{name:'ChatGPT', key:'menschen_openai_key', model:'menschen_openai_model', def:'gpt-6.1-terra', audio:'gpt-audio-1.5', url:'https://api.openai.com/v1/chat/completions', caps:['text','image','pdf','audio']},
-  deepseek:{name:'DeepSeek', key:'menschen_deepseek_key', model:'menschen_deepseek_model', def:'deepseek-flash', url:'https://api.deepseek.com/chat/completions', caps:['text','image'], maxTokens:65536}
+  gemini:{name:'Gemini', key:K.key, caps:['text','image','pdf','audio'], list:'https://generativelanguage.googleapis.com/v1beta/models?pageSize=200'},
+  openai:{name:'ChatGPT', key:'menschen_openai_key', model:'menschen_openai_model', def:'gpt-6.1-terra', audio:'gpt-audio-1.5', url:'https://api.openai.com/v1/chat/completions', list:'https://api.openai.com/v1/models', extras:{reasoning_effort:'low'}, caps:['text','image','pdf','audio']},
+  deepseek:{name:'DeepSeek', key:'menschen_deepseek_key', model:'menschen_deepseek_model', def:'deepseek-flash', url:'https://api.deepseek.com/chat/completions', list:'https://api.deepseek.com/models', extras:{thinking:{type:'disabled'}}, caps:['text','image'], maxTokens:65536}
 };
 const PROVIDER_KEY = 'menschen_provider', AUTO_KEY = 'menschen_autoswitch';
 // المزوّدون القادرون على هذا الطلب، والافتراضي أولاً
@@ -681,15 +685,40 @@ function needKey(needs = []){
 const mimeOf = f => /\.pdf$/i.test(f.name || '') ? 'application/pdf' : f.type;
 const kindOf = mime => mime === 'application/pdf' ? 'pdf' : mime.startsWith('audio/') ? 'audio' : 'image';
 const needsOf = parts => [...new Set(parts.map(p => p.file ? kindOf(mimeOf(p.file)) : p.inlineData ? kindOf(p.inlineData.mimeType) : 'text'))];
-const canSwitch = e => [401,402,403,429,500,502,503,529].includes(e.status) || e.name === 'TypeError' || /api.?key|quota|balance|credit/i.test(e.message);
+const canSwitch = e => [401,402,403,404,408,429,500,502,503,504,529].includes(e.status) || e.name === 'TypeError' || e.timeout || /api.?key|quota|balance|credit|model/i.test(e.message);
+const transient = e => [408,429,500,502,503,504,529].includes(e.status) || e.timeout || e.netfail;
+const sleep = ms => new Promise(ok => setTimeout(ok, ms));
+// طلب مع مهلة زمنية، وأخطاء الشبكة بشكل مفهوم
+async function net(url, init, ms = 45000){
+  const ctl = new AbortController(); let late = false;
+  init.signal?.addEventListener('abort', () => ctl.abort(), {once:true});
+  const t = setTimeout(() => { late = true; ctl.abort() }, ms);
+  try { return await fetch(url, {...init, signal:ctl.signal}) }
+  catch (e) {
+    if (late) throw Object.assign(new Error('انتهت مهلة الاستجابة'), {timeout:true, status:408});
+    if (e.name === 'AbortError') throw e;
+    throw Object.assign(new Error('تعذر الاتصال (إنترنت أو منع المتصفح CORS)'), {name:'TypeError', netfail:true});
+  } finally { clearTimeout(t) }
+}
+async function retrying(fn, tries){
+  for (let i = 0; ; i++) {
+    try { return await fn() }
+    catch (e) {
+      if (i >= tries || e.partial || e.name === 'AbortError' || !transient(e)) throw e;
+      await sleep(e.status === 429 ? 4000 : 1200 * (i + 1));
+    }
+  }
+}
 async function withFallback(needs, run){
   const list = chain(needs);
   if (!list.length) throw new Error('لا يوجد مزوّد ذكاء اصطناعي مُعدّ لهذا النوع من الطلبات');
   for (let i = 0; ; i++) {
-    try { return await run(list[i]) }
+    const name = PROVIDERS[list[i]].name;
+    try { return await retrying(() => run(list[i]), i + 1 < list.length ? 1 : 2) }
     catch (e) {
-      if (i + 1 >= list.length || e.partial || e.name === 'AbortError' || !canSwitch(e)) { e.message = `${PROVIDERS[list[i]].name}: ${e.message}`; throw e }
-      toast(`${PROVIDERS[list[i]].name} غير متاح الآن، أحوّل إلى ${PROVIDERS[list[i+1]].name}`, 5000);
+      aiLog.push(`${new Date().toLocaleTimeString('en-GB')} ${name}: ${e.message}`); aiLog.splice(0, aiLog.length - 20);
+      if (i + 1 >= list.length || e.partial || e.name === 'AbortError' || !canSwitch(e)) { e.message = `${name}: ${e.message}`; throw e }
+      toast(`${name} فشل (${String(e.message).slice(0, 80)}). أحوّل إلى ${PROVIDERS[list[i+1]].name}`, 6000);
     }
   }
 }
@@ -712,13 +741,56 @@ async function openaiPart(p){
   if (kindOf(mime) === 'audio') return {type:'input_audio', input_audio:{data, format:'wav'}};
   return {type:'image_url', image_url:{url}};
 }
-async function openaiFetch(id, body, signal){
+const flag = k => store.get(k) === '1';
+function pickModel(id, ids){
+  const ok = ids.filter(m => !/image|tts|transcribe|realtime|audio|embed|moderation|whisper|dall|search|instruct|live|computer|codex/i.test(m) && (id !== 'openai' || /^gpt-/.test(m)));
+  const fast = ok.filter(m => /terra|mini|nano|luna|sol|flash/i.test(m) && !/pro/i.test(m));
+  return (fast.length ? fast : ok).sort((a, b) => b.localeCompare(a, 'en', {numeric:true}))[0] || '';
+}
+async function modelIds(id){
   const p = PROVIDERS[id];
-  const r = await fetch(p.url, {method:'POST', signal, headers:{'Content-Type':'application/json', Authorization:'Bearer ' + store.get(p.key)}, body:JSON.stringify(body)});
-  if (!r.ok) {
+  const r = await openaiFetch(id, null, undefined, p.list, true);
+  const d = JSON.parse(await r.text());
+  return (d.data || []).map(m => m.id);
+}
+async function openaiFetch(id, body, signal, url, plain){
+  const p = PROVIDERS[id], target = url || p.url;
+  const send = async b => {
+    const headers = {Authorization:'Bearer ' + store.get(p.key)};
+    const viaProxy = async () => {
+      if (b?.stream) b = {...b, stream:false};
+      let d;
+      try { d = await api({action:'proxy', url:target, method:b ? 'post' : 'get', headers, payload:b, raw:true}) }
+      catch (e) { throw new Error(/unknown action/.test(e.message) ? 'يلزم تحديث Code.gs ونشر نسخة جديدة (ميزة الوسيط)' : e.message) }
+      return Object.assign(new Response(d.text, {status:d.status}), {viaProxy:true});
+    };
+    if (apiV2 && flag('menschen_proxy_' + id)) return viaProxy();
+    try { return await net(target, {method:b ? 'POST' : 'GET', signal, headers:{...headers, ...(b && {'Content-Type':'application/json'})}, body:b && JSON.stringify(b)}) }
+    catch (e) { if (e.netfail && apiV2) { store.set('menschen_proxy_' + id, '1'); return viaProxy() } throw e }
+  };
+  const fail = async r => {
     const d = await r.json().catch(() => ({}));
-    const e = new Error(d.error?.message || r.statusText || 'خطأ ' + r.status); e.status = r.status; throw e;
+    return Object.assign(new Error(d.error?.message || d.message || r.statusText || 'خطأ ' + r.status), {status:r.status});
+  };
+  let r;
+  if (body && p.extras && !flag('menschen_noextra_' + id)) {
+    r = await send({...body, ...p.extras});
+    if (r.status === 400) { store.set('menschen_noextra_' + id, '1'); r = null } // النموذج لا يقبل الإعدادات الإضافية
   }
+  r ||= await send(body);
+  if (!r.ok && body && !plain && (r.status === 404 || r.status === 400) && !body._tried) {
+    const err = await fail(r.clone());
+    if (/model/i.test(err.message)) { // اسم نموذج غير متاح لهذا الحساب: نختار نموذجاً صالحاً من قائمة حسابك
+      try {
+        const best = pickModel(id, await modelIds(id));
+        if (best && best !== body.model) {
+          store.set(p.model, best); toast(`النموذج غير متاح، تم اختيار ${best}`, 5000);
+          return openaiFetch(id, {...body, model:best, _tried:1}, signal);
+        }
+      } catch {}
+    }
+  }
+  if (!r.ok) throw await fail(r);
   return r;
 }
 const jsonSchema = x => ({...x, type:x.type.toLowerCase(), ...(x.items && {items:jsonSchema(x.items)}),
@@ -738,17 +810,27 @@ async function openaiJson(id, parts, schema){
   if (out === undefined || (schema.type === 'ARRAY' && !Array.isArray(out))) throw new Error('وصل رد غير مفهوم، حاول ثانية');
   return out;
 }
+// أقل «تفكير» ممكن لأن المهام هنا بسيطة، وهذا أكبر سبب للبطء. نجرب الصيغ حسب ما يقبله النموذج ونتذكر الصالحة
+const THINK = [{thinkingConfig:{thinkingLevel:'minimal'}}, {thinkingConfig:{thinkingBudget:0}}, {}];
+let thinkIdx = +store.get('menschen_think', '0') || 0;
+const thinkBad = (status, msg) => status === 400 && /think/i.test(msg) && thinkIdx < THINK.length - 1 && (store.set('menschen_think', ++thinkIdx), true);
 async function gemini(parts, schema, model = store.get(K.model, DEFAULT_MODEL)){
-  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+  const r = await net(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
     method:'POST',
     headers:{'Content-Type':'application/json', 'x-goog-api-key':store.get(K.key)},
-    body:JSON.stringify({contents:[{role:'user', parts}], generationConfig:{responseMimeType:'application/json', responseSchema:schema}})
+    body:JSON.stringify({contents:[{role:'user', parts}], generationConfig:{responseMimeType:'application/json', responseSchema:schema, ...THINK[thinkIdx]}})
+  }, 90000).catch(e => {
+    if ((e.timeout || e.status >= 500) && model !== FALLBACK_MODEL) return gemini(parts, schema, FALLBACK_MODEL); // النموذج الأسرع
+    throw e;
   });
+  if (!(r instanceof Response)) return r;
   const d = await r.json().catch(() => ({}));
   if (!r.ok) {
     const msg = d.error?.message || r.statusText;
+    if (thinkBad(r.status, msg)) return gemini(parts, schema, model);
     if ((r.status === 404 || (r.status === 400 && /model/i.test(msg))) && model !== FALLBACK_MODEL) return gemini(parts, schema, FALLBACK_MODEL);
-    if (r.status === 429) throw Object.assign(new Error('تجاوزت حد الطلبات، انتظر دقيقة ثم أعد المحاولة'), {status:429});
+    if ([500, 503].includes(r.status) && model !== FALLBACK_MODEL) return gemini(parts, schema, FALLBACK_MODEL);
+    if (r.status === 429) throw Object.assign(new Error('تجاوزت حد الطلبات (' + msg.slice(0, 80) + ')'), {status:429});
     throw Object.assign(new Error(msg), {status:r.status});
   }
   const c = d.candidates?.[0];
@@ -1998,10 +2080,11 @@ async function sse(r, onData){
   }
 }
 async function streamGemini(body, onText, signal, model = store.get(K.model, DEFAULT_MODEL)){
-  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`, {
-    method:'POST', signal, headers:{'Content-Type':'application/json', 'x-goog-api-key':store.get(K.key)}, body:JSON.stringify(body)});
+  const r = await net(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`, {
+    method:'POST', signal, headers:{'Content-Type':'application/json', 'x-goog-api-key':store.get(K.key)}, body:JSON.stringify({...body, generationConfig:THINK[thinkIdx]})});
   if (!r.ok) {
     const d = await r.json().catch(() => ({})), msg = d.error?.message || r.statusText;
+    if (thinkBad(r.status, msg)) return streamGemini(body, onText, signal, model);
     if ((r.status === 404 || (r.status === 400 && /model/i.test(msg))) && model !== FALLBACK_MODEL) return streamGemini(body, onText, signal, FALLBACK_MODEL);
     throw Object.assign(new Error(r.status === 429 ? 'تجاوزت حد الطلبات، انتظر دقيقة ثم أعد المحاولة' : msg), {status:r.status});
   }
@@ -2017,7 +2100,8 @@ function streamChat(system, history, onText, signal){
       const p = PROVIDERS[id];
       const r = await openaiFetch(id, {model:store.get(p.model, p.def), stream:true, messages:[{role:'system', content:system},
         ...history.map(m => ({role:m.role === 'model' ? 'assistant' : 'user', content:m.text}))]}, signal);
-      await sse(r, d => emit(d.choices?.[0]?.delta?.content));
+      if (r.viaProxy) emit(JSON.parse(await r.text()).choices?.[0]?.message?.content);
+      else await sse(r, d => emit(d.choices?.[0]?.delta?.content));
     } catch (e) { e.partial = got; throw e } // لا ندمج جوابين
   });
 }
@@ -2061,6 +2145,36 @@ $('msgs').onclick = e => {
   if (b.dataset.c === 'copy') return navigator.clipboard.writeText(text).then(() => toast('تم النسخ'), () => toast('تعذر النسخ'));
   upFile = null; upIds = new Set(addIds()); $('upText').value = text; $('upAsk').value = ''; renderUpload(); open_('uploadModal');
 };
+
+$('testBtn').onclick = () => withBtn($('testBtn'), async () => {
+  saveSettings(); const out = $('testOut'); out.textContent = '';
+  const line = t => { out.textContent += t + '\n' };
+  for (const id of Object.keys(PROVIDERS)) {
+    const p = PROVIDERS[id];
+    if (!store.get(p.key)) { line(`⚪ ${p.name}: لا يوجد مفتاح`); continue }
+    const t0 = Date.now();
+    try {
+      let ids;
+      if (id === 'gemini') {
+        const r = await net(p.list, {headers:{'x-goog-api-key':store.get(p.key)}}, 20000), d = await r.json();
+        if (!r.ok) throw Object.assign(new Error(d.error?.message || r.statusText), {status:r.status});
+        ids = (d.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.replace('models/', ''))
+          .filter(m => /^gemini/.test(m) && !/image|tts|live|audio|embed|robot|omni/i.test(m)).sort().reverse();
+      } else ids = await modelIds(id);
+      $('dl-' + id).innerHTML = ids.map(m => `<option value="${esc(m)}">`).join('');
+      const input = $(id === 'gemini' ? 'modelInput' : id + 'ModelInput');
+      let model = input.value.trim(), note = '';
+      if (ids.length && !ids.includes(model)) {
+        const best = id === 'gemini' ? (ids.find(m => /flash/.test(m) && !/lite/.test(m)) || ids[0]) : pickModel(id, ids);
+        if (best) { note = ` (النموذج «${model}» غير متاح لحسابك، اخترت ${best})`; model = input.value = best; saveSettings() }
+      }
+      if (id === 'gemini') await gemini([{text:'Reply with JSON: {"ok":"yes"}'}], {type:'OBJECT', properties:{ok:S}, required:['ok']}, model);
+      else { const r = await openaiFetch(id, {model, messages:[{role:'user', content:'Reply with OK'}]}); JSON.parse(await r.text()); line(r.viaProxy ? `   (عبر Apps Script لأن المتصفح يمنع الاتصال المباشر)` : '') }
+      line(`✅ ${p.name}: يعمل • ${model} • ${((Date.now() - t0) / 1000).toFixed(1)} ثانية${note}`);
+    } catch (e) { line(`❌ ${p.name}: ${e.message}${e.status ? ' (' + e.status + ')' : ''}`) }
+  }
+  if (aiLog.length) line('\nآخر أخطاء:\n' + aiLog.slice(-5).join('\n'));
+});
 
 /* ---------- رفع الكلمات للسحابة + سبب خطأ الاتصال ---------- */
 $('namesBtn').onclick = () => { close_('settingsModal'); renderWho(); open_('whoModal') };
